@@ -11,15 +11,16 @@ of Roblox game records and writes a ranked shortlist of at most 10 game ids
 
 ## How it works
 
-- **Spike-robust level**: median of the last 7 daily visits, each day
+- **Spike-robust level**: the median of the last 7 daily visits, each day
   winsorized at 3x the series median, so a one-day spike cannot inflate it.
-- **Growth rate**: log-linear fit over the winsorized non-zero days, shrunk
-  toward zero (x0.6) and capped; the cap rises with the platform drift,
-  because in viral weeks growing games grow faster.
+- **Growth rate**: a log-linear fit over the winsorized non-zero days,
+  shrunk toward zero (x0.6) and capped; the cap rises with the platform
+  drift, because in viral weeks growing games grow faster.
 - **Staying power**: growth persists longer for games with a higher
   favorites share and longer sessions, then the level holds flat.
 - **Projection**: visits + the 30-day geometric sum from the recent level.
-  Only games projecting >= 65,000 total visits are listed, likeliest first.
+  Only games projecting to at least 65,000 total visits are listed,
+  likeliest first.
 - **Dead week**: when the platform drifts down and the median established
   game is shrinking, nothing breaks out, so the answer is the empty list —
   the only answer that passes a no-breakout week.
@@ -33,7 +34,7 @@ python3 main.py /input/<id>.in /output/<id>.out
 Reads `/input/<id>.in` and writes `/output/<id>.out` when run with no
 arguments; with two arguments they are the input and output paths; with
 neither it reads stdin and writes stdout. Deterministic, stdlib only, no
-network. ~50 ms per snapshot, far inside the 2-second cap.
+network. About 50 ms per snapshot, far inside the 2-second cap.
 
 ## Dev result
 
